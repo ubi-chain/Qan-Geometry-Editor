@@ -1,0 +1,22 @@
+{
+  "project": "Beyond VR synthetic task baseline",
+  "version": "0.1.0",
+  "framework": "PyTorch",
+  "seed": 42,
+  "rows": 5000,
+  "validation_fraction": 0.2,
+  "features": [
+    "action_count",
+    "pause_seconds",
+    "error_count",
+    "task_switches",
+    "completion_ratio"
+  ],
+  "classes": [
+    "simulated_low",
+    "simulated_medium",
+    "simulated_high"
+  ],
+  "privacy": "synthetic data only; no personal, biometric, medical, genetic, neural, memory, or identity data",
+  "non_clinical": true
+}
