@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>QAN PI Human Form Studio</title>
+<style>
+body{margin:0;background:#08111d;color:#edf5fb;font:14px system-ui,sans-serif}header{padding:16px 20px;border-bottom:1px solid #29445e}main{display:grid;grid-template-columns:1fr 290px;gap:12px;padding:12px;max-width:1400px;margin:auto}#stage{height:78vh;min-height:480px;border:1px solid #29445e;border-radius:12px;overflow:hidden}.panel{background:#111e30;border:1px solid #29445e;border-radius:12px;padding:14px}.panel h3{color:#78e6f4;font-size:13px}label{display:block;margin:12px 0}input{width:100%}button{background:#172b42;color:white;border:1px solid #35536e;border-radius:7px;padding:8px;margin:3px;cursor:pointer}.note{font-size:11px;color:#b6c8d8;line-height:1.5}@media(max-width:800px){main{grid-template-columns:1fr}#stage{height:60vh}}
+</style></head><body><header><b>QAN PI / HUMAN FORM STUDIO 0.3</b><div class="note">成人・着衣アバター｜外見パラメーターと模式的な解剖レイヤーの編集デモ</div></header>
+<main><div id="stage"></div><aside class="panel"><h3>表示</h3><button id="both">男女</button><button id="female">女性</button><button id="male">男性</button>
+<h3>体型パラメーター</h3><label>体格 <input id="build" type="range" min="70" max="130" value="100"></label><label>肩幅 <input id="shoulder" type="range" min="70" max="130" value="100"></label><label>身長 <input id="height" type="range" min="80" max="120" value="100"></label><label>顔幅 <input id="face" type="range" min="75" max="125" value="100"></label>
+<h3>模式レイヤー</h3><label><input id="bones" type="checkbox"> 骨格</label><label><input id="vessels" type="checkbox"> 動脈・静脈</label><label><input id="nerves" type="checkbox"> 神経</label><button id="reset">リセット</button>
+<p class="note">操作：ドラッグで回転、ホイールでズーム。モデルはデザイン用の簡易形状です。骨格・血管・神経は模式表示で、医療用途の精密モデルではありません。</p>
+<button id="export">シーン設定JSONを書き出す</button><input id="import" type="file" accept=".json,application/json"></aside></main>
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+const stage=document.querySelector('#stage'),scene=new THREE.Scene();scene.background=new THREE.Color(0x08111d);
+const camera=new THREE.PerspectiveCamera(42,1,.1,100);camera.position.set(0,3.4,9);
+const renderer=new THREE.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));stage.appendChild(renderer.domElement);
+scene.add(new THREE.HemisphereLight(0xcde8ff,0x202536,2));const light=new THREE.DirectionalLight(0xffffff,2.5);light.position.set(4,8,5);scene.add(light);
+const floor=new THREE.Mesh(new THREE.CircleGeometry(6,48),new THREE.MeshStandardMaterial({color:0x122238}));floor.rotation.x=-Math.PI/2;floor.position.y=-.05;scene.add(floor);
+const material=c=>new THREE.MeshStandardMaterial({color:c,roughness:.75});
+const skin=material(0xc99479),bone=material(0xe4d8bd),artery=material(0xe34d57),vein=material(0x4d8fe5),nerve=material(0xf0d36d);
+const root=new THREE.Group();scene.add(root);const avatars={};
+function ell(p,m,x,y,z,sx,sy,sz){const o=new THREE.Mesh(new THREE.SphereGeometry(1,20,14),m);o.position.set(x,y,z);o.scale.set(sx,sy,sz);p.add(o);return o}
+function rod(p,m,a,b,r){const A=new THREE.Vector3(...a),B=new THREE.Vector3(...b),d=B.clone().sub(A),o=new THREE.Mesh(new THREE.CylinderGeometry(r,r,d.length(),10),m);o.position.copy(A.add(B).multiplyScalar(.5));o.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),d.normalize());p.add(o);return o}
+function avatar(kind,x,coat,hair){const g=new THREE.Group();g.position.x=x;root.add(g);const cloth=material(coat),hairmat=material(hair),anatomy=new THREE.Group();g.add(anatomy);
+ell(g,cloth,0,1.72,0,kind==='female'?.37:.43,.57,.25);ell(g,cloth,0,2.02,0,kind==='female'?.39:.46,.24,.25);
+for(const s of [-1,1]){rod(g,cloth,[s*.15,1.1,0],[s*.17,.15,0],.12);ell(g,material(0x202a36),s*.17,.1,.05,.14,.09,.22);rod(g,cloth,[s*.4,2.03,0],[s*.52,1.2,.02],.105);ell(g,skin,s*.52,1.13,.02,.07,.11,.07)}
+rod(g,skin,[0,2.15,0],[0,2.4,0],.09);ell(g,skin,0,2.66,0,.26,.33,.24);ell(g,hairmat,0,2.88,-.03,.28,.16,.27);
+if(kind==='female')ell(g,hairmat,0,2.55,-.17,.28,.38,.12);
+const bonesGroup=new THREE.Group();anatomy.add(bonesGroup);rod(bonesGroup,bone,[0,2.35,-.1],[0,.2,-.1],.035);for(const s of [-1,1])rod(bonesGroup,bone,[0,1.5,-.1],[s*.16,.2,-.1],.04);
+const vesselsGroup=new THREE.Group();anatomy.add(vesselsGroup);for(const s of [-1,1]){rod(vesselsGroup,artery,[0,2.1,.04],[s*.1,1,.04],.018);rod(vesselsGroup,vein,[s*.1,1,.06],[s*.16,.25,.06],.016)}
+const nervesGroup=new THREE.Group();anatomy.add(nervesGroup);rod(nervesGroup,nerve,[0,2.3,-.14],[0,.7,-.14],.012);for(const s of [-1,1])rod(nervesGroup,nerve,[0,1.8,-.14],[s*.4,1.35,-.14],.012);
+avatars[kind]={g,bonesGroup,vesselsGroup,nervesGroup};return avatars[kind]}
+avatar('female',-1,'#9c6ab7','#30251f');avatar('male',1,'#327d91','#171a22');
+const $=id=>document.getElementById(id);function update(){for(const [k,a] of Object.entries(avatars)){a.g.scale.set((+$('build').value/100)*(+$('shoulder').value/100),+$('height').value/100,+$('build').value/100);a.bonesGroup.visible=$('bones').checked;a.vesselsGroup.visible=$('vessels').checked;a.nervesGroup.visible=$('nerves').checked;a.g.visible=mode==='both'||mode===k;const head=a.g.children.find(o=>o.position.y===2.66);if(head)head.scale.x=.26*(+$('face').value/100)}}
+let mode='both';for(const k of ['both','female','male'])$(k).onclick=()=>{mode=k;update()};for(const k of ['build','shoulder','height','face','bones','vessels','nerves'])$(k).addEventListener('input',update);
+$('reset').onclick=()=>{for(const k of ['build','shoulder','height','face'])$(k).value=100;for(const k of ['bones','vessels','nerves'])$(k).checked=false;mode='both';update()};
+function project(){return {schema_version:'1.0.0',generator:{name:'QAN PI',version:'prototype-0.3'},avatar:{presentation:mode,height_m:1.7*(+$('height').value/100),shoulder_width_m:.42*(+$('shoulder').value/100),face_width_ratio:+$('face').value/100,clothing:'fully clothed'},layers:{skeleton:$('bones').checked,vascular:$('vessels').checked,nervous:$('nerves').checked,brain_network_concept:false},geometry:{seed:1,mesh_resolution:32,export_format:'qan-json'},provenance:{parameter_origin:'user-edited'}}}
+$('export').onclick=()=>{const blob=new Blob([JSON.stringify(project(),null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='qan-pi-human-scene.json';a.click();URL.revokeObjectURL(a.href)};
+$('import').onchange=async e=>{try{const p=JSON.parse(await e.target.files[0].text());if(p.schema_version!=='1.0.0')throw Error('Unsupported schema version');$('height').value=Math.round(p.avatar.height_m/1.7*100);$('shoulder').value=Math.round(p.avatar.shoulder_width_m/.42*100);$('face').value=Math.round(p.avatar.face_width_ratio*100);$('bones').checked=!!p.layers.skeleton;$('vessels').checked=!!p.layers.vascular;$('nerves').checked=!!p.layers.nervous;mode=['female','male'].includes(p.avatar.presentation)?p.avatar.presentation:'both';update()}catch(err){alert('JSONを読み込めません: '+err.message)}};
+let theta=.4,phi=1.2,r=8,drag=false,lx=0,ly=0;renderer.domElement.onpointerdown=e=>{drag=true;lx=e.clientX;ly=e.clientY;renderer.domElement.setPointerCapture(e.pointerId)};renderer.domElement.onpointerup=()=>drag=false;renderer.domElement.onpointermove=e=>{if(!drag)return;theta-=(e.clientX-lx)*.008;phi=Math.max(.2,Math.min(2.8,phi+(e.clientY-ly)*.008));lx=e.clientX;ly=e.clientY};renderer.domElement.onwheel=e=>r=Math.max(4,Math.min(15,r+e.deltaY*.01));
+function resize(){const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h);camera.aspect=w/h;camera.updateProjectionMatrix()}new ResizeObserver(resize).observe(stage);resize();function animate(){requestAnimationFrame(animate);camera.position.set(r*Math.sin(phi)*Math.sin(theta),1.5+r*Math.cos(phi),r*Math.sin(phi)*Math.cos(theta));camera.lookAt(0,1.5,0);renderer.render(scene,camera)}animate();update();
+</script></body></html>
