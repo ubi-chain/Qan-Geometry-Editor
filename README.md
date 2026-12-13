@@ -216,3 +216,22 @@ A non-nude adult-avatar concept for editable human-form geometry with schematic 
 
 The JSON format transfers local scene parameters and synthetic geometry settings only. It is not a format for genomes, medical records, biometric identity, neural recordings, memories, or consciousness. See the specification for privacy, scientific limits, and the implementation-agent prompt.
 
+
+
+## Beyond VR — deep-learning research starter
+
+The Beyond VR research starter provides a reproducible PyTorch baseline using **synthetic task telemetry only**. It generates simulated low/medium/high task-difficulty labels and trains a small MLP; the resulting metrics describe agreement with the simulator, not real human cognition or clinical workload.
+
+- [Research plan, setup and safety boundaries](research/beyond-ml/README.md)
+- [Synthetic dataset generator](research/beyond-ml/scripts/generate_synthetic_tasks.py)
+- [PyTorch baseline trainer](research/beyond-ml/scripts/train_workload_baseline.py)
+- [Reproducible run configuration](research/beyond-ml/configs/beyond-ml-baseline.json)
+
+Run with Python 3.10+ and PyTorch installed:
+
+```bash
+python scripts/generate_synthetic_tasks.py --output data/synthetic_tasks.csv --rows 5000 --seed 42
+python scripts/train_workload_baseline.py --csv data/synthetic_tasks.csv --epochs 20 --seed 42
+```
+
+Do not commit generated datasets, checkpoints, or personal/sensitive data. This baseline does not infer thoughts, diagnose mental states, transfer memories or consciousness, or model biological regeneration. See the research README for validation requirements and the next milestones.
