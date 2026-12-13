@@ -1,0 +1,15 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Beyond VR generated research data and model artifacts
+research/beyond-ml/data/
+research/beyond-ml/artifacts/
+*.pt
+*.pth
+
+# Local experiment outputs
+data/
+artifacts/
