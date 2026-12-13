@@ -206,3 +206,13 @@ A beginner-friendly concept for connecting 3D regional maps with community learn
 - SUPPORT NETWORK: proposed directory and referral links to qualified local services.
 
 The design prioritizes low-bandwidth access, 2D fallback, optional audio/text participation, privacy, consent, and the ability to pause or leave activities. It does not provide diagnosis, treatment, emergency response, or replace in-person professional support. Any real medical or disability-welfare service must be operated by an appropriately licensed/designated provider and meet the applicable staffing, privacy, safety, and reimbursement requirements.
+
+## QAN PI Human Form & Neural Studio (experimental)
+
+A non-nude adult-avatar concept for editable human-form geometry with schematic skeleton, vascular, and nervous-system overlays. The prototype and documentation distinguish visual placeholders from validated anatomy and do not claim genome-based identity reconstruction or brain/consciousness transfer.
+
+- [Human-form and neural-studio specification](docs/qan-pi-human-form-neural-studio.md)
+- [Versioned human-scene transfer schema](examples/qan-pi-human-model-transfer.schema.json)
+
+The JSON format transfers local scene parameters and synthetic geometry settings only. It is not a format for genomes, medical records, biometric identity, neural recordings, memories, or consciousness. See the specification for privacy, scientific limits, and the implementation-agent prompt.
+
