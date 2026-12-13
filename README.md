@@ -244,3 +244,18 @@ Beyond VR is being extended as a **research prototype for clinician-approved phy
 - [Deep-learning synthetic baseline and research boundaries](research/beyond-ml/README.md)
 
 This is not a medical device or treatment protocol. It does not prescribe exercises, diagnose impairment, determine whether a person is safe to stand, or automatically increase exercise intensity. Any participant-facing rehabilitation study requires qualified professional oversight, appropriate consent and ethics review, and validation of the sensors and software. The first implementation must work without a camera, cloud service, or ML model.
+
+## Research support and crowdfunding
+
+QAN Geometry Editor, QAN PI and the Beyond VR research prototypes are independent, early-stage research and software projects. Contributions are voluntary and help support open development, documentation, testing and accessible prototypes.
+
+**PayPal support contact:** [haruki.2000495@gmail.com](mailto:haruki.2000495@gmail.com)
+
+Please contact this address to discuss support through PayPal. This email address is a contact route, not a PayPal.Me URL or a hosted PayPal donation button. No payment is processed by GitHub.
+
+The project maintainer describes their background as independent study of veterinary medicine, surgery and anatomy through books. This is a self-directed learning and research effort; it does not claim a medical, veterinary or surgical license, institutional appointment, or clinical qualification.
+
+Funding does not purchase medical advice, clinical services, guaranteed research outcomes, ownership of the project, or investment returns. The project is experimental; scientific claims and prototypes are subject to validation. Do not send personal medical records, genetic data, biometric data or other sensitive information by email.
+
+See [Research support and scope](docs/research-support.md) for project areas, use of contributions and limitations.
+
