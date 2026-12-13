@@ -12,7 +12,15 @@ The project maintainer describes themselves as a researcher who studies veterina
 
 **Email:** haruki.2000495@gmail.com
 
-This address is provided as a contact route for people who wish to discuss voluntary support through PayPal. It is not a PayPal.Me URL or a hosted PayPal donation button. GitHub does not process payments for this project. Supporters should independently verify the recipient and payment details in PayPal before sending money.
+### How to send directly to this email address
+
+1. Open PayPal and sign in.
+2. Select **Send** or **Send and Request**.
+3. Enter **haruki.2000495@gmail.com** in the recipient field.
+4. Check the recipient identity shown by PayPal, the amount, currency, fees and payment type.
+5. If everything is correct, confirm the transfer in PayPal.
+
+The recipient must be able to receive payments through a PayPal account associated with this email address. Availability, fees, currency conversion and payment protections may vary by country and transaction type. GitHub does not process the payment. Never send passwords, one-time verification codes, cash, or sensitive medical/genetic/biometric information.
 
 ## Use of contributions
 
