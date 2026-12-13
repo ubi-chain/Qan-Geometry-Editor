@@ -1,0 +1,151 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/ubi-chain/Qan-Geometry-Editor/blob/main/examples/qan-pi-human-model-transfer.schema.json",
+  "title": "QAN PI Human Form Scene Project",
+  "description": "Portable scene settings only. Not a genome, medical record, biometric identity, neural recording, memory, or consciousness-transfer format.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "generator",
+    "avatar",
+    "layers",
+    "geometry"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "generator": {
+      "type": "object",
+      "required": [
+        "name",
+        "version"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "const": "QAN PI"
+        },
+        "version": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "avatar": {
+      "type": "object",
+      "required": [
+        "presentation",
+        "height_m",
+        "shoulder_width_m",
+        "face_width_ratio",
+        "clothing"
+      ],
+      "properties": {
+        "presentation": {
+          "type": "string",
+          "enum": [
+            "feminine",
+            "masculine",
+            "androgynous",
+            "custom"
+          ]
+        },
+        "height_m": {
+          "type": "number",
+          "minimum": 1.2,
+          "maximum": 2.3
+        },
+        "shoulder_width_m": {
+          "type": "number",
+          "minimum": 0.2,
+          "maximum": 0.8
+        },
+        "face_width_ratio": {
+          "type": "number",
+          "minimum": 0.5,
+          "maximum": 1.5
+        },
+        "hair_style": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "hair_color": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "clothing": {
+          "type": "string",
+          "maxLength": 120
+        }
+      },
+      "additionalProperties": false
+    },
+    "layers": {
+      "type": "object",
+      "properties": {
+        "skeleton": {
+          "type": "boolean"
+        },
+        "vascular": {
+          "type": "boolean"
+        },
+        "nervous": {
+          "type": "boolean"
+        },
+        "brain_network_concept": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false
+    },
+    "geometry": {
+      "type": "object",
+      "required": [
+        "seed",
+        "mesh_resolution"
+      ],
+      "properties": {
+        "seed": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "mesh_resolution": {
+          "type": "integer",
+          "minimum": 8,
+          "maximum": 512
+        },
+        "export_format": {
+          "type": "string",
+          "enum": [
+            "qan-json",
+            "glb",
+            "gltf",
+            "obj"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "provenance": {
+      "type": "object",
+      "properties": {
+        "parameter_origin": {
+          "type": "string",
+          "enum": [
+            "user-edited",
+            "synthetic",
+            "consented-dataset"
+          ]
+        },
+        "dataset_note": {
+          "type": "string",
+          "maxLength": 500
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}
