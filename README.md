@@ -251,7 +251,7 @@ QAN Geometry Editor, QAN PI and the Beyond VR research prototypes are independen
 
 **PayPal support contact:** [haruki.2000495@gmail.com](mailto:haruki.2000495@gmail.com)
 
-Please contact this address to discuss support through PayPal. This email address is a contact route, not a PayPal.Me URL or a hosted PayPal donation button. No payment is processed by GitHub.
+**How to send support directly through PayPal:** 1. Open PayPal and sign in. 2. Choose **Send** / **Send and Request**. 3. Enter `haruki.2000495@gmail.com` as the recipient. 4. Before confirming, check that PayPal displays the intended recipient and review the amount, currency, fees and payment type. 5. Complete the transfer only if all details are correct. The recipient must be able to receive payments at this email address through their PayPal account. Availability, fees, currency conversion and payment protections can vary by country and transaction type. GitHub does not process the payment; do not send cash, passwords, verification codes or sensitive personal/medical data.
 
 The project maintainer describes their background as independent study of veterinary medicine, surgery and anatomy through books. This is a self-directed learning and research effort; it does not claim a medical, veterinary or surgical license, institutional appointment, or clinical qualification.
 
