@@ -235,3 +235,12 @@ python scripts/train_workload_baseline.py --csv data/synthetic_tasks.csv --epoch
 ```
 
 Do not commit generated datasets, checkpoints, or personal/sensitive data. This baseline does not infer thoughts, diagnose mental states, transfer memories or consciousness, or model biological regeneration. See the research README for validation requirements and the next milestones.
+
+## Beyond VR — physical movement rehabilitation research
+
+Beyond VR is being extended as a **research prototype for clinician-approved physical movement practice** in virtual environments. The initial design includes seated and low-motion modes, participant-controlled pause/stop, configurable movement bounds, rest prompts, accessibility controls, and synthetic motion data for testing.
+
+- [Physical movement rehabilitation design and safety plan](docs/beyond-vr-rehabilitation.md)
+- [Deep-learning synthetic baseline and research boundaries](research/beyond-ml/README.md)
+
+This is not a medical device or treatment protocol. It does not prescribe exercises, diagnose impairment, determine whether a person is safe to stand, or automatically increase exercise intensity. Any participant-facing rehabilitation study requires qualified professional oversight, appropriate consent and ethics review, and validation of the sensors and software. The first implementation must work without a camera, cloud service, or ML model.
