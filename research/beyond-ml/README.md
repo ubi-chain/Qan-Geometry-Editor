@@ -61,3 +61,8 @@ Target classes: `0=simulated_low`, `1=simulated_medium`, `2=simulated_high`.
 ## Implementation prompt for Grok Web Builder / coding agents
 
 > In `ubi-chain/Qan-Geometry-Editor`, implement the Beyond VR synthetic-task ML starter described in `research/beyond-ml/README.md`. Use Python and PyTorch. Generate deterministic synthetic task telemetry only; train a small MLP to classify the simulator's low/medium/high labels. Include reproducible seeds, a held-out validation split, accuracy and macro-F1, a majority-class baseline, tests for schema and determinism, and a model card. Clearly label all outputs as synthetic and non-clinical. Do not collect or infer real mental-health, biometric, genetic, neural, memory, or identity data. Do not claim consciousness transfer or biological regeneration. Keep model artifacts out of Git unless explicitly requested.
+
+
+## Physical movement rehabilitation track
+
+The separate movement-rehabilitation design is documented in [Beyond VR — Physical Movement Rehabilitation](../../docs/beyond-vr-rehabilitation.md). Keep the initial ML baseline limited to synthetic task telemetry. A future motion-model experiment must use synthetic joint trajectories first and must not infer pain, diagnose impairment, decide whether standing is safe, prescribe exercise, or autonomously change exercise intensity. Deterministic safety bounds and participant stop controls must remain independent of ML.
