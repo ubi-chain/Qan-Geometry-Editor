@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Beyond VR — Movement Practice Sandbox</title>
+<style>
+:root{color-scheme:dark;font-family:system-ui,sans-serif;background:#10151d;color:#edf2f7}
+body{margin:0}header{padding:18px 22px;border-bottom:1px solid #344052}h1{font-size:1.25rem;margin:0 0 6px}p{color:#b9c4d2;margin:6px 0}
+main{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:14px;padding:14px;max-width:1200px;margin:auto}
+#view{height: min(68vh,620px);min-height:360px;background:#151e2b;border:1px solid #344052;border-radius:12px;overflow:hidden}
+aside{background:#182230;border:1px solid #344052;border-radius:12px;padding:14px}
+label{display:block;margin:13px 0 5px;color:#d7e0eb;font-size:.9rem}
+input,select,button{width:100%;box-sizing:border-box;padding:10px;border-radius:8px;border:1px solid #526176;background:#111a26;color:#f4f7fb}
+button{cursor:pointer;font-weight:650;margin-top:9px}button.primary{background:#245c83;border-color:#3e83b4}
+.row{display:flex;gap:8px}.row button{flex:1}.status{padding:10px;border-radius:8px;background:#111a26;margin-top:12px;font-size:.9rem}
+small{color:#aab8c8;line-height:1.5;display:block;margin-top:12px}
+.notice{padding:12px 18px;background:#342b18;color:#ffe5ae;border-bottom:1px solid #66512a;font-size:.9rem}
+@media(max-width:760px){main{grid-template-columns:1fr}#view{height:48vh;min-height:300px}}
+</style>
+</head>
+<body>
+<header><h1>Beyond VR — Physical Movement Practice Sandbox</h1><p>QAN Geometry Editor · camera-free, synthetic-data demonstration</p></header>
+<div class="notice"><strong>Research prototype only.</strong> Not medical advice, a medical device, or a treatment plan. Use only movements and limits approved by a qualified professional.</div>
+<main><section><div id="view" aria-label="3D avatar movement preview"></div><p>Drag to orbit · Scroll to zoom · The avatar motion is simulated and does not measure a real person.</p></section>
+<aside>
+<h2 style="font-size:1.05rem;margin-top:0">Practice settings</h2>
+<label for="mode">Mode</label><select id="mode"><option value="seated">Seated / supported</option><option value="standing">Standing visualization only</option></select>
+<label for="motion">Demonstration movement</label><select id="motion"><option value="arm">Gentle arm raise</option><option value="elbow">Elbow bend</option></select>
+<label for="range">Visual range limit: <span id="rangeVal">30°</span></label><input id="range" type="range" min="5" max="45" value="30">
+<label for="speed">Animation speed</label><input id="speed" type="range" min="1" max="5" value="2">
+<label for="rest">Rest reminder interval (seconds)</label><input id="rest" type="number" min="10" max="300" value="45">
+<div class="row"><button id="start" class="primary">Start preview</button><button id="pause">Pause</button></div>
+<button id="stop">Stop and reset</button>
+<div class="status" id="status" role="status">Stopped · No sensors connected · No personal data collected</div>
+<small>Stop immediately if the activity causes pain, dizziness, breathlessness, chest discomfort, unusual weakness, numbness, or loss of balance. Follow your care team's instructions. Do not attempt unsupported standing or increase a prescribed range.</small>
+</aside></main>
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+import {OrbitControls} from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/controls/OrbitControls.js';
+const host=document.querySelector('#view'),scene=new THREE.Scene();scene.background=new THREE.Color(0x151e2b);
+const camera=new THREE.PerspectiveCamera(45,host.clientWidth/host.clientHeight,.1,100);camera.position.set(3.4,2.4,5.2);
+const renderer=new THREE.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(host.clientWidth,host.clientHeight);host.appendChild(renderer.domElement);
+const controls=new OrbitControls(camera,renderer.domElement);controls.target.set(0,1.2,0);controls.enableDamping=true;
+scene.add(new THREE.HemisphereLight(0xddeeff,0x344052,2));const light=new THREE.DirectionalLight(0xffffff,2);light.position.set(3,5,4);scene.add(light);
+const mat=(c)=>new THREE.MeshStandardMaterial({color:c,roughness:.75});
+const skin=mat(0xd9a77e),shirt=mat(0x397e9e),pants=mat(0x34445f),jointMat=mat(0xe6c29d);
+function capsule(a,b,r,m){const d=new THREE.Vector3().subVectors(b,a),mesh=new THREE.Mesh(new THREE.CylinderGeometry(r,r,d.length(),16),m);mesh.position.copy(a).add(b).multiplyScalar(.5);mesh.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),d.normalize());scene.add(mesh);return mesh}
+function sphere(pos,r,m){const o=new THREE.Mesh(new THREE.SphereGeometry(r,20,16),m);o.position.copy(pos);scene.add(o);return o}
+const floor=new THREE.Mesh(new THREE.PlaneGeometry(12,12),mat(0x202d3d));floor.rotation.x=-Math.PI/2;floor.position.y=-.03;scene.add(floor);const grid=new THREE.GridHelper(12,24,0x526176,0x344052);grid.position.y=-.02;scene.add(grid);
+let group=new THREE.Group();scene.add(group);
+const v=(x,y,z)=>new THREE.Vector3(x,y,z);
+const torso=new THREE.Mesh(new THREE.CapsuleGeometry(.34,.72,6,12),shirt);torso.position.set(0,1.45,0);group.add(torso);
+const head=sphere(v(0,2.15,0),.22,skin);
+const hip=sphere(v(0,.98,0),.2,pants);
+const leftArm=new THREE.Group(),rightArm=new THREE.Group();leftArm.position.set(-.38,1.75,0);rightArm.position.set(.38,1.75,0);group.add(leftArm,rightArm);
+function arm(g){const upper=capsule(v(0,0,0),v(0,-.42,0),.105,shirt),elbow=sphere(v(0,-.42,0),.09,jointMat),fore=capsule(v(0,-.42,0),v(0,-.82,0),.085,skin),hand=sphere(v(0,-.88,0),.09,skin);g.add(upper,elbow,fore,hand)}arm(leftArm);arm(rightArm);
+const legL=capsule(v(-.15,.95,0),v(-.18,.18,0),.13,pants),legR=capsule(v(.15,.95,0),v(.18,.18,0),.13,pants);
+const seat=new THREE.Mesh(new THREE.BoxGeometry(.95,.12,.75),mat(0x64758b));seat.position.set(0,.75,-.02);scene.add(seat);
+const back=new THREE.Mesh(new THREE.BoxGeometry(.9,.9,.12),mat(0x64758b));back.position.set(0,1.2,-.36);scene.add(back);
+const marker=new THREE.Mesh(new THREE.TorusGeometry(.62,.018,8,64),mat(0x55c4d8));marker.rotation.x=Math.PI/2;marker.position.y=.03;scene.add(marker);
+let running=false,paused=false,startAt=0,elapsed=0,lastRest=0,phase=0;let maxAngle=30;
+const $=id=>document.getElementById(id),status=$('status');
+$('range').addEventListener('input',e=>{$('rangeVal').textContent=e.target.value+'°';maxAngle=Number(e.target.value)});
+function applyMode(){const seated=$('mode').value==='seated';seat.visible=back.visible=seated;legL.visible=legR.visible=true;hip.position.y=seated?1.02:.98;torso.position.y=seated?1.45:1.45;leftArm.position.y=rightArm.position.y=1.75}
+$('mode').addEventListener('change',applyMode);applyMode();
+$('start').onclick=()=>{running=true;paused=false;startAt=performance.now()-elapsed*1000;status.textContent='Preview running · synthetic animation only · no sensor input'};
+$('pause').onclick=()=>{if(running){paused=!paused;if(paused){elapsed=(performance.now()-startAt)/1000;status.textContent='Paused · take a comfortable rest'}else{startAt=performance.now()-elapsed*1000;status.textContent='Preview resumed · stop at any time'}}};
+$('stop').onclick=()=>{running=false;paused=false;elapsed=0;phase=0;leftArm.rotation.z=rightArm.rotation.z=0;status.textContent='Stopped · No sensors connected · No personal data collected'};
+function animate(now){requestAnimationFrame(animate);if(running&&!paused){elapsed=(now-startAt)/1000;const period=8/Number($('speed').value);const wave=(Math.sin(elapsed/period*Math.PI*2-Math.PI/2)+1)/2;const rad=maxAngle*Math.PI/180*wave;const movement=$('motion').value;leftArm.rotation.z=movement==='arm'?rad:rad*.2;rightArm.rotation.z=movement==='arm'?-rad:-rad*.2;leftArm.rotation.x=movement==='elbow'?rad:0;rightArm.rotation.x=movement==='elbow'?-rad:0;
+const restEvery=Math.max(10,Number($('rest').value)||45);if(elapsed-lastRest>=restEvery){lastRest=elapsed;status.textContent='Rest reminder · pause and check comfort before continuing'} }
+controls.update();renderer.render(scene,camera)}
+requestAnimationFrame(animate);
+new ResizeObserver(()=>{const w=host.clientWidth,h=host.clientHeight;camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h)}).observe(host);
+</script></body></html>
