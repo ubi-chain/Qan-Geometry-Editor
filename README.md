@@ -259,3 +259,13 @@ Funding does not purchase medical advice, clinical services, guaranteed research
 
 See [Research support and scope](docs/research-support.md) for project areas, use of contributions and limitations.
 
+
+
+## Beyond VR — camera-free movement practice prototype
+
+Open [Beyond VR Movement Practice Sandbox](viewer/beyond-vr-rehab-prototype.html) for a browser-based 3D demonstration with a seated/supported mode, adjustable visual movement range, gentle synthetic arm motion, speed control, rest reminders, and pause/stop controls. It uses no camera, microphone, wearable, account, or personal sensor data.
+
+This is a software interaction prototype only—not a medical device, treatment plan, exercise prescription, or validated rehabilitation system. The standing option is visualization only; do not use it as a prompt to stand or move. Any real-world use must follow an individualized plan and limits set by a qualified professional. Stop for pain, dizziness, breathlessness, chest discomfort, unusual weakness, numbness, or loss of balance. The animation is synthetic and does not assess a person's movement or health.
+
+- [Research design and safety plan](docs/beyond-vr-rehabilitation.md)
+- [Deep-learning research starter](research/beyond-ml/README.md)
