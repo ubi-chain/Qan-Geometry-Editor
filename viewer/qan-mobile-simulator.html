@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>QAN Mobile Simulator — Demo</title>
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;background:#0b1220;color:#e7eefb;font:15px system-ui,sans-serif}
+header{padding:18px 22px;border-bottom:1px solid #26354c;background:#101b2e}h1{font-size:20px;margin:0 0 6px}p{margin:4px 0;color:#aebdd2}
+main{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:14px;padding:14px;max-width:1200px;margin:auto}
+.stage{min-height:520px;background:linear-gradient(#142944,#18283a 60%,#263b35);border:1px solid #33445c;border-radius:14px;position:relative;overflow:hidden}
+canvas{width:100%;height:100%;min-height:520px;display:block}.panel{background:#111d30;border:1px solid #2a3a52;border-radius:14px;padding:14px}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:12px}button,select{background:#20344e;color:#eef5ff;border:1px solid #405875;border-radius:8px;padding:10px;cursor:pointer}button.active{background:#27618b}button.stop{background:#8d2634;border-color:#d45b69;font-weight:700;width:100%;margin:8px 0}
+.metric{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #2b3b50}.muted{color:#9db0c8;font-size:13px}.controls{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+input{width:100%}label{display:block;margin:10px 0}.pill{display:inline-block;padding:4px 8px;border-radius:20px;background:#31455f;font-size:12px}
+@media(max-width:800px){main{grid-template-columns:1fr}.stage,canvas{min-height:360px}}
+</style></head>
+<body>
+<header><h1>航空、車　マニュアルオートマ含め運転モービルシミュレータ</h1><p>QAN Mobile Simulator / AI Mobile — 仮想環境のみの研究デモ</p></header>
+<main><section class="stage"><canvas id="scene"></canvas></section><aside class="panel">
+<div class="tabs"><button data-mode="air" class="active">航空機</button><button data-mode="mt">自動車 MT</button><button data-mode="at">自動車 AT</button><button data-mode="ai">AIモービル</button></div>
+<div class="pill" id="modeName">航空機シミュレーション</div>
+<div class="metric"><span>速度</span><b id="speed">0 km/h</b></div><div class="metric"><span>高度</span><b id="alt">0 m</b></div><div class="metric"><span>方位 / 進行</span><b id="heading">000°</b></div><div class="metric"><span>ギア / 状態</span><b id="gear">SIM</b></div><div class="metric"><span>AI経路状態</span><b id="route">待機</b></div>
+<label>操作速度 <input id="rate" type="range" min="1" max="10" value="4"></label>
+<label>ギア <select id="gearSelect"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label>
+<div class="controls"><button id="left">左旋回</button><button id="right">右旋回</button><button id="up">加速 / 上昇</button><button id="down">減速 / 降下</button></div>
+<button id="aiToggle">AI経路追従 開始</button><button id="pause">一時停止</button><button id="reset">リセット</button><button class="stop" id="stop">緊急停止</button>
+<p class="muted" id="message">航空機モード：簡易的な仮想姿勢・速度表示です。</p>
+<p class="muted">注意：実機の運転・操縦訓練ではありません。実車・航空機・実アクチュエータには接続しません。</p>
+</aside></main>
+<script>
+const c=document.getElementById('scene'),ctx=c.getContext('2d');let mode='air',speed=0,alt=0,heading=0,gear=1,paused=false,stopped=false,ai=false,pos=0;
+function resize(){const r=c.getBoundingClientRect(),d=devicePixelRatio||1;c.width=r.width*d;c.height=r.height*d;ctx.setTransform(d,0,0,d,0,0);draw()}addEventListener('resize',resize);
+function draw(){const w=c.clientWidth,h=c.clientHeight;ctx.clearRect(0,0,w,h);ctx.strokeStyle='#7189a3';ctx.globalAlpha=.35;for(let i=0;i<12;i++){ctx.beginPath();ctx.moveTo(w/2+i*45-250,h);ctx.lineTo(w/2+i*45-250,h*.48);ctx.stroke();ctx.beginPath();ctx.moveTo(0,h*.55+i*30);ctx.lineTo(w,h*.55+i*30);ctx.stroke()}ctx.globalAlpha=1;
+ctx.fillStyle='#e9f3ff';ctx.font='bold 18px system-ui';ctx.fillText(mode==='air'?'AIRSPACE / RUNWAY':mode==='ai'?'AI MOBILE TEST GRID':'ROAD TEST COURSE',20,32);
+ctx.strokeStyle='#9cc7e8';ctx.lineWidth=3;ctx.beginPath();ctx.arc(w/2,h*.56,70,0,Math.PI*2);ctx.stroke();
+ctx.save();ctx.translate(w/2,h*.56);ctx.rotate(heading*Math.PI/180);ctx.fillStyle=stopped?'#e66b76':'#75d6bd';ctx.beginPath();ctx.moveTo(0,-30);ctx.lineTo(18,20);ctx.lineTo(0,12);ctx.lineTo(-18,20);ctx.closePath();ctx.fill();ctx.restore();
+ctx.fillStyle='#d6e6fa';ctx.font='13px system-ui';ctx.fillText(ai?'AI waypoint path active':'Manual control / virtual scene',20,h-24)}
+function update(){document.getElementById('speed').textContent=Math.round(speed)+' km/h';document.getElementById('alt').textContent=Math.round(alt)+' m';document.getElementById('heading').textContent=String((Math.round(heading)+360)%360).padStart(3,'0')+'°';document.getElementById('gear').textContent=mode==='mt'?'MT '+gear:mode==='at'?'D / AT':mode==='air'?'FLIGHT':'AI AUTO';document.getElementById('route').textContent=ai?'追従中':'待機';draw()}
+function choose(m){mode=m;document.querySelectorAll('[data-mode]').forEach(b=>b.classList.toggle('active',b.dataset.mode===m));document.getElementById('modeName').textContent=({air:'航空機シミュレーション',mt:'自動車 MT（クラッチ・変速）',at:'自動車 AT（P/R/N/D）',ai:'AIモービル（仮想自律移動）'})[m];document.getElementById('gearSelect').style.display=m==='mt'?'block':'none';document.getElementById('message').textContent=m==='mt'?'MT：ギア選択を含む簡易状態モデルです。':m==='at'?'AT：自動変速を想定した簡易モデルです。':m==='ai'?'AI：決定論的な仮想ウェイポイント追従デモです。':'航空機：簡易的な仮想姿勢・速度表示です。';update()}
+document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>choose(b.dataset.mode));
+function act(k){if(stopped||paused)return;let n=Number(document.getElementById('rate').value);if(k==='left')heading-=5;if(k==='right')heading+=5;if(k==='up'){if(mode==='air')alt+=20;speed+=n}if(k==='down'){if(mode==='air')alt=Math.max(0,alt-20);speed=Math.max(0,speed-n)}update()}
+['left','right','up','down'].forEach(k=>document.getElementById(k).onclick=()=>act(k));
+document.getElementById('gearSelect').onchange=e=>{gear=+e.target.value;update()};
+document.getElementById('aiToggle').onclick=()=>{ai=!ai;document.getElementById('aiToggle').textContent=ai?'AI経路追従 停止':'AI経路追従 開始';if(ai){heading=45;speed=20;document.getElementById('message').textContent='AI Mobile：架空コースのウェイポイントを追従するデモです。'}update()};
+document.getElementById('pause').onclick=()=>{paused=!paused;document.getElementById('pause').textContent=paused?'再開':'一時停止'};
+document.getElementById('reset').onclick=()=>{speed=0;alt=0;heading=0;gear=1;ai=false;paused=false;stopped=false;document.getElementById('pause').textContent='一時停止';document.getElementById('aiToggle').textContent='AI経路追従 開始';update()};
+document.getElementById('stop').onclick=()=>{stopped=true;speed=0;ai=false;document.getElementById('message').textContent='緊急停止：シミュレーション上の移動を停止しました。';update()};
+addEventListener('keydown',e=>{if(e.repeat)return;({ArrowLeft:()=>act('left'),ArrowRight:()=>act('right'),ArrowUp:()=>act('up'),ArrowDown:()=>act('down')})[e.key]?.()});
+resize();choose('air');
+</script></body></html>
