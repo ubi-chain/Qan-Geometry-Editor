@@ -288,3 +288,8 @@ A simulation-only research track for aircraft operation, manual-transmission (MT
 - [Research plan, architecture, safety boundaries and Grok prompt](docs/qan-mobile-simulator.md)
 
 All scenarios are fictional and virtual. Do not connect the prototype to real vehicles, aircraft, actuators, public roads or operational control networks. Outputs are not real-world driving/flight instruction or safety certification.
+
+
+## Contributing
+
+University collaborators and other contributors can participate through GitHub Forks and Pull Requests. Direct write access requires an invitation to the collaborator's exact GitHub username. See [CONTRIBUTING.md](CONTRIBUTING.md) for the workflow, review expectations, and research safety boundaries.
