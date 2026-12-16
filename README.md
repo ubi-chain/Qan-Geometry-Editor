@@ -269,3 +269,12 @@ This is a software interaction prototype only—not a medical device, treatment 
 
 - [Research design and safety plan](docs/beyond-vr-rehabilitation.md)
 - [Deep-learning research starter](research/beyond-ml/README.md)
+
+
+## 運転モービルシミュレータ — 航空・車両（MT／AT）とAIモービル
+
+A research prototype concept for three distinct simulation modes: aircraft, manual-transmission cars (MT), and automatic-transmission cars (AT). The AI Mobile instructor explains synthetic simulator state and offers bounded practice scenarios; it does not control real vehicles or aircraft and does not provide certified training.
+
+- [Research plan, architecture, safety boundaries and Grok Web Builder prompt](docs/driving-mobile-simulator.md)
+
+The staged plan begins with a fictional closed environment, keyboard/gamepad inputs, simplified vehicle dynamics, pause/reset, and synthetic telemetry. MT clutch/gear behavior and AT selector behavior are modeled separately. Aircraft controls and instruments are simplified educational visualizations. No real vehicle, aircraft, external hardware, camera, microphone, location or personal data integration is included.
