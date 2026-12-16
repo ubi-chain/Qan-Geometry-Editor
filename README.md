@@ -293,3 +293,13 @@ All scenarios are fictional and virtual. Do not connect the prototype to real ve
 ## Contributing
 
 University collaborators and other contributors can participate through GitHub Forks and Pull Requests. Direct write access requires an invitation to the collaborator's exact GitHub username. See [CONTRIBUTING.md](CONTRIBUTING.md) for the workflow, review expectations, and research safety boundaries.
+
+
+## Modular Gel–Microbot Interface — speculative concept
+
+A non-biological QAN Studio visualization explores a hypothetical orally administered gel carrier, semiconductor-like material properties, and Jenga-like reconfigurable micro-robot modules. All biological integration and medical use remain unvalidated research questions; the viewer is an abstract geometry metaphor only.
+
+- [Open Modular Gel–Microbot Concept Studio](viewer/modular-gel-microbot-concept.html)
+- [Research concept, feasibility questions and safety boundaries](docs/modular-gel-microbot-interface.md)
+
+This is not a drug, treatment, implant, or medical device. No ingestion, injection, implantation, human/animal testing, manufacturing, dosing, or patient-specific anatomical planning is supported. Do not infer universal applicability across medical specialties; each potential use would require independent evidence and specialist/regulatory review.
