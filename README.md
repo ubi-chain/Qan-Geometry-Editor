@@ -278,3 +278,13 @@ A research prototype concept for three distinct simulation modes: aircraft, manu
 - [Research plan, architecture, safety boundaries and Grok Web Builder prompt](docs/driving-mobile-simulator.md)
 
 The staged plan begins with a fictional closed environment, keyboard/gamepad inputs, simplified vehicle dynamics, pause/reset, and synthetic telemetry. MT clutch/gear behavior and AT selector behavior are modeled separately. Aircraft controls and instruments are simplified educational visualizations. No real vehicle, aircraft, external hardware, camera, microphone, location or personal data integration is included.
+
+
+## QAN Mobile Simulator — Aircraft, Car MT/AT and AI Mobile
+
+A simulation-only research track for aircraft operation, manual-transmission (MT) and automatic-transmission (AT) cars, and AI-controlled mobile agents. The initial browser demo provides mode switching, basic virtual controls, instrument readouts, pause/reset and emergency stop. AI Mobile is currently a simple waypoint-following demonstration, not a validated autonomous-driving or flight-control system.
+
+- [Open QAN Mobile Simulator demo](viewer/qan-mobile-simulator.html)
+- [Research plan, architecture, safety boundaries and Grok prompt](docs/qan-mobile-simulator.md)
+
+All scenarios are fictional and virtual. Do not connect the prototype to real vehicles, aircraft, actuators, public roads or operational control networks. Outputs are not real-world driving/flight instruction or safety certification.
